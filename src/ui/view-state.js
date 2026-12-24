@@ -30,6 +30,9 @@ export const scenario = () => loadScenario();
 export const isExcel = () => view.businessId === MY_EXCEL;
 // Sheets a matched workbook does not have ('Customers', 'Payments', 'Stock'): pages hidden.
 export const absent = role => (loadScenario()?.source?.absent || []).includes(role);
+// Whether the open workbook has the column that says product or service. Without it every
+// order is read as a product, so a service figure of zero would be misleading.
+export const hasOfferingType = () => !!scenario()?.profile.tables.find(t => t.entity === 'sales')?.fields.some(f => f.canonical === 'offering_type');
 // One snapshot only: there is no earlier day to compare with.
 export const previousScenario = () => null;
 export const profile = () => businessProfile(view.businessId);
